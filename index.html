@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#061b35">
+
+<title>VIGO SURF</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#061b35;color:#f5fbff;font-family:Arial,sans-serif}
+
+header{padding:22px 18px;background:#082b50;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+
+.logo span{color:#39d8d1}
+
+header small{color:#9bc9df}
+
+main{max-width:760px;margin:auto;padding:16px}
+
+.hero{min-height:230px;border-radius:22px;padding:24px;background:linear-gradient(0deg,#052344dd,#05234422),url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1100&q=85') center/cover;display:flex;flex-direction:column;justify-content:end;margin-bottom:20px}
+
+.hero h1{font-size:34px;margin:0 0 8px}
+
+.hero p{margin:0;color:#e0f7ff}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+
+h2{font-size:21px;margin:0}
+
+.muted{color:#9bb7cb;font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+
+.card{background:#0d3154;border:1px solid #205176;border-radius:16px;padding:14px}
+
+.beach{cursor:pointer;transition:.15s}
+
+.beach:active{transform:scale(.97)}
+
+.beach h3{margin:0 0 7px;font-size:17px}
+
+.beach p{margin:4px 0;color:#a9c6d9;font-size:13px}
+
+.new{font-size:10px;color:#052344;background:#48ded3;padding:4px 7px;border-radius:20px;font-weight:bold}
+
+button{border:0;cursor:pointer;font:inherit}
+
+.primary{background:#16a9ce;color:#03243b;padding:13px 17px;border-radius:12px;font-weight:bold}
+
+.secondary{background:#17476b;color:white;padding:11px 14px;border-radius:11px}
+
+nav{position:sticky;bottom:0;background:#04172c;border-top:1px solid #245071;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+
+nav button{background:none;color:#a9c6d9;font-size:11px;padding:5px}
+
+nav button.active{color:#4ce1dc}
+
+nav span{display:block;font-size:20px;margin-bottom:4px}
+
+.panel{background:#0d3154;border:1px solid #205176;border-radius:17px;padding:17px;margin:12px 0}
+
+.metric{font-size:23px;font-weight:bold;margin:8px 0}
+
+.metric small{font-size:12px;color:#9bb7cb;font-weight:normal}
+
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #316080;background:#082744;color:white;margin:8px 0}
+
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+
+.favorite{background:none;color:#50e0d9;font-size:23px}
+
+.tag{color:#50e0d9;font-size:12px}
+
+footer{text-align:center;color:#7195ad;padding:25px;font-size:12px}
+
+.hidden{display:none}
+
+@media(min-width:600px){.hero{min-height:300px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div><div class="logo">🌊 VIGO <span>SURF</span></div><small>GALICIA · ATLÁNTICO</small></div>
+
+ <div>🏄</div>
+
+</header>
+
+<main>
+
+<section id="home">
+
+ <div class="hero">
+
+  <h1>Vive el surf.</h1>
+
+  <p>Descubre las playas y consulta sus condiciones.</p>
+
+ </div>
+
+ <div class="panel">
+
+  <div class="row"><h2>🌤️ Condiciones del mar</h2><span class="tag">VIGO</span></div>
+
+  <p class="muted">La previsión aparecerá cuando conectemos una fuente de datos meteorológicos.</p>
+
+  <div class="grid">
+
+   <div><div class="metric">— <small>metros</small></div><small class="muted">Oleaje</small></div>
+
+   <div><div class="metric">— <small>km/h</small></div><small class="muted">Viento</small></div>
+
+   <div><div class="metric">— <small>s</small></div><small class="muted">Periodo</small></div>
+
+   <div><div class="metric">—</div><small class="muted">Dirección</small></div>
+
+  </div>
+
+ </div>
+
+ <div class="section-title"><h2>🏖️ Playas destacadas</h2><span class="muted" id="count"></span></div>
+
+ <div id="featured" class="grid"></div>
+
+ <button class="primary" style="width:100%;margin-top:15px" onclick="show('beaches')">Ver todas las playas →</button>
+
+</section>
+
+<section id="beaches" class="hidden">
+
+ <div class="section-title"><h2>🏖️ Todas las playas</h2></div>
+
+ <input id="search" placeholder="Buscar playa..." oninput="renderBeaches()">
+
+ <div id="beachList" class="grid"></div>
+
+</section>
+
+<section id="detail" class="hidden">
+
+ <button class="secondary" onclick="show('beaches')">← Volver a playas</button>
+
+ <div class="hero" style="margin-top:15px">
+
+  <h1 id="detailName">Playa</h1>
+
+  <p id="detailArea"></p>
+
+ </div>
+
+ <div class="panel">
+
+  <div class="row"><h2>Previsión del surf</h2><button class="favorite" id="detailFav" onclick="toggleFavorite(currentBeach)">☆</button></div>
+
+  <div class="grid">
+
+   <div><div class="metric">—</div><small class="muted">Altura de ola</small></div>
+
+   <div><div class="metric">—</div><small class="muted">Periodo</small></div>
+
+   <div><div class="metric">—</div><small class="muted">Viento</small></div>
+
+   <div><div class="metric">—</div><small class="muted">Dirección</small></div>
+
+  </div>
+
+  <p class="muted">Todavía no hay datos meteorológicos conectados para esta playa.</p>
+
+ </div>
+
+ <div class="panel"><h2>📈 Evolución del oleaje</h2><p class="muted">Gráfico disponible al conectar la previsión real.</p></div>
+
+ <div class="panel"><h2>🌊 Mareas</h2><p class="muted">Información de mareas pendiente de conexión.</p></div>
+
+</section>
+
+<section id="favorites" class="hidden">
+
+ <div class="section-title"><h2>⭐ Mis favoritas</h2></div>
+
+ <div id="favoriteList" class="grid"></div>
+
+</section>
+
+<section id="compare" class="hidden">
+
+ <div class="section-title"><h2>⚖️ Comparador</h2></div>
+
+ <div class="panel">
+
+  <p class="muted">Elige dos playas para comparar sus fichas.</p>
+
+  <label>Primera playa</label><select id="compareA"></select>
+
+  <label>Segunda playa</label><select id="compareB"></select>
+
+  <button class="primary" onclick="compareBeaches()">Comparar playas</button>
+
+  <div id="compareResult"></div>
+
+ </div>
+
+</section>
+
+<section id="tides" class="hidden">
+
+ <div class="section-title"><h2>🌊 Mareas</h2></div>
+
+ <div class="panel">
+
+  <h2>Mareas de Vigo</h2>
+
+  <p class="muted">Consulta de pleamares y bajamares.</p>
+
+  <div class="metric">—</div>
+
+  <p class="muted">Los horarios reales aparecerán al conectar una fuente de mareas.</p>
+
+ </div>
+
+</section>
+
+</main>
+
+<nav>
+
+ <button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Inicio</button>
+
+ <button data-page="beaches" onclick="show('beaches')"><span>🏖️</span>Playas</button>
+
+ <button data-page="favorites" onclick="show('favorites')"><span>☆</span>Favoritas</button>
+
+ <button data-page="compare" onclick="show('compare')"><span>⚖️</span>Comparar</button>
+
+ <button data-page="tides" onclick="show('tides')"><span>🌊</span>Mareas</button>
+
+</nav>
+
+<footer>VIGO SURF · GALICIA<br>Tu costa, tu mar, tu surf.</footer>
+
+<script>
+
+const beaches=[
+
+{id:'patos',name:'Patos',area:'Nigrán'},
+
+{id:'samil',name:'Samil',area:'Vigo'},
+
+{id:'o-vao',name:'O Vao',area:'Vigo'},
+
+{id:'canido',name:'Canido',area:'Vigo'},
+
+{id:'fontaina',name:'Fontaíña',area:'Vigo'},
+
+{id:'a-calzoa',name:'A Calzoa',area:'Vigo'},
+
+{id:'prado',name:'Prado',area:'Nigrán'},
+
+{id:'playa-america',name:'Playa América',area:'Nigrán'},
+
+{id:'rodeira',name:'Rodeira',area:'Cangas'},
+
+{id:'razo',name:'Razo',area:'Carballo',new:true},
+
+{id:'oia',name:'Oia',area:'Oia',new:true}
+
+];
+
+let favorites=JSON.parse(localStorage.getItem('vigo-favorites')||'[]');
+
+let currentBeach=null;
+
+function beachCard(b){
+
+return `<article class="card beach" onclick="openBeach('${b.id}')">
+
+ <div class="row"><h3>${b.name}</h3>${b.new?'<span class="new">NUEVA</span>':''}</div>
+
+ <p>📍 ${b.area}</p><p class="tag">Consultar playa →</p>
+
+ </article>`;
+
+}
+
+function renderBeaches(){
+
+const q=(document.getElementById('search')?.value||'').toLowerCase();
+
+document.getElementById('beachList').innerHTML=beaches.filter(b=>(b.name+' '+b.area).toLowerCase().includes(q)).map(beachCard).join('');
+
+}
+
+function renderFavorites(){
+
+const list=beaches.filter(b=>favorites.includes(b.id));
+
+document.getElementById('favoriteList').innerHTML=list.length?list.map(beachCard).join(''):'<p class="muted">Todavía no has guardado playas favoritas. Abre una playa y pulsa ☆.</p>';
+
+}
+
+function toggleFavorite(id){
+
+favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+
+localStorage.setItem('vigo-favorites',JSON.stringify(favorites));
+
+if(currentBeach)document.getElementById('detailFav').textContent=favorites.includes(id)?'★':'☆';
+
+renderFavorites();
+
+}
+
+function openBeach(id){
+
+currentBeach=id;
+
+const b=beaches.find(x=>x.id===id);
+
+document.getElementById('detailName').textContent=b.name;
+
+document.getElementById('detailArea').textContent='📍 '+b.area;
+
+document.getElementById('detailFav').textContent=favorites.includes(id)?'★':'☆';
+
+show('detail');
+
+}
+
+function show(page){
+
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+
+document.getElementById(page).classList.remove('hidden');
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+
+if(page==='beaches')renderBeaches();
+
+if(page==='favorites')renderFavorites();
+
+window.scrollTo(0,0);
+
+}
+
+function compareBeaches(){
+
+const a=beaches.find(b=>b.id===document.getElementById('compareA').value);
+
+const b=beaches.find(x=>x.id===document.getElementById('compareB').value);
+
+document.getElementById('compareResult').innerHTML=`<div class="panel"><h3>${a.name} · ${b.name}</h3><p class="muted">Ambas fichas están preparadas. La comparación de olas y viento estará disponible al conectar datos reales.</p></div>`;
+
+}
+
+document.getElementById('featured').innerHTML=[beaches[0],beaches[1],beaches[9],beaches[10]].map(beachCard).join('');
+
+document.getElementById('count').textContent=beaches.length+' playas';
+
+['compareA','compareB'].forEach(id=>{
+
+document.getElementById(id).innerHTML=beaches.map(b=>`<option value="${b.id}">${b.name} · ${b.area}</option>`).join('');
+
+});
+
+document.getElementById('compareB').selectedIndex=1;
+
+renderBeaches();
+
+</script>
+
+</body>
+
+</html>
