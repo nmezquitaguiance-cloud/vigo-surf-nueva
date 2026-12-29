@@ -285,7 +285,6 @@ const beaches=[
 let favorites=JSON.parse(localStorage.getItem('vigo-favorites')||'[]');
 
 let currentBeach=null;
-
 function beachCard(b){
 
 return `<article class="card beach" onclick="openBeach('${b.id}')">
@@ -295,6 +294,7 @@ return `<article class="card beach" onclick="openBeach('${b.id}')">
  <p>📍 ${b.area}</p><p class="tag">Consultar playa →</p>
 
  </article>`;
+
 
 }
 
