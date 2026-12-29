@@ -409,6 +409,31 @@ const surfLocations = [
 ];
 
 window.surfLocations = surfLocations;
+ 
+
+async function loadSurfData() {
+
+  const results = await Promise.all(
+
+    surfLocations.map(async beach => ({
+
+      ...beach,
+
+      forecast: await getSurfForecast(beach)
+
+    }))
+
+  );
+
+  window.surfForecasts = results;
+
+  console.log('Previsiones cargadas:', results);
+
+  return results;
+
+}
+
+loadSurfData();
 </script>
 </body>
 
