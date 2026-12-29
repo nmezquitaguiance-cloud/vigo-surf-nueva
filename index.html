@@ -433,7 +433,20 @@ async function loadSurfData() {
 
 }
 
-loadSurfData();
+loadSurfData().then(() => {
+
+  renderBeaches();
+
+  document.getElementById('featured').innerHTML =
+
+    [beaches[0], beaches[1], beaches[9], beaches[10]]
+
+      .map(beachCard)
+
+      .join('');
+
+});
+ 
 </script>
 </body>
 
